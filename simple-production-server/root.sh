@@ -29,18 +29,15 @@ chmod -x \
     10-help-text \
     50-motd-news \
     95-hwe-eol
-wget https://raw.githubusercontent.com/petrikoz/wormhole/master/roles/common/files/update-motd.d/10-hostname
-wget https://raw.githubusercontent.com/petrikoz/wormhole/master/roles/common/files/update-motd.d/20-sysinfo
-wget https://raw.githubusercontent.com/petrikoz/wormhole/master/roles/common/files/update-motd.d/35-diskspace
-wget https://raw.githubusercontent.com/petrikoz/wormhole/master/roles/common/files/update-motd.d/40-services
+wget https://raw.githubusercontent.com/petrikoz/gist/master/simple-production-server/etc/update-motd.d/10-hostname
+wget https://raw.githubusercontent.com/petrikoz/gist/master/simple-production-server/etc/update-motd.d/20-sysinfo
+wget https://raw.githubusercontent.com/petrikoz/gist/master/simple-production-server/etc/update-motd.d/35-diskspace
+wget https://raw.githubusercontent.com/petrikoz/gist/master/simple-production-server/etc/update-motd.d/40-services
 chmod +x \
     10-hostname \
     20-sysinfo \
     35-diskspace \
     40-services
-vi 40-services
-    # replace 'services=(...)'
-    # with 'services=("nginx" "postgresql" "redis" "ufw" "unattended-upgrades" "uwsgi")'
 
 # ****************************************************************
 # SYSTEMD
