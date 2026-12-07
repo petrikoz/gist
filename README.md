@@ -73,11 +73,11 @@ Renew SSL certificates on [NetAngels' VDS](https://www.netangels.ru/cloud/) via 
 Usage under `root` user:
 
 ```shell
-mkdir -m 640 /root/netangels-ssl-renew
+mkdir -m 700 /root/netangels-ssl-renew
 cd /root/netangels-ssl-renew
 
 # script
-pip3 install httpx psutil
+pip3 install httpx
 wget https://raw.githubusercontent.com/petrikoz/gist/master/netangels-ssl-renew/ssl-renew.py
 chmod 700 ssl-renew.py
 
@@ -86,7 +86,7 @@ wget https://raw.githubusercontent.com/petrikoz/gist/master/netangels-ssl-renew/
 # put your data to config.ini
 
 # cron
-(crontab -l ; echo "43 2 * * *    /usr/bin/env /root/netangels-ssl-renew/ssl-renew.py > /root/netangels-ssl-renew/ssl-renew.log 2>&1") | sort - | uniq - ↪ | crontab -
+(crontab -l ; echo "43 2 * * *    /usr/bin/env /root/netangels-ssl-renew/ssl-renew.py > /root/netangels-ssl-renew/ssl-renew.log 2>&1") | sort - | uniq - | crontab -
 ```
 
 ## simple-production-server

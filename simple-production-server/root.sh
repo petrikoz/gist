@@ -243,17 +243,18 @@ systemctl start ufw
 # ****************************************************************
 # NetAngels's SSL
 
-git clone https://gist.github.com/c696073e978c7e9dc6dbdacd5bd30571.git ~/ssl-renew
-apt install -y python3-httpx python3-psutil
-chmod 640 ~/ssl-renew
-cd ~/ssl-renew
-chmod u+x netangels-ssl-renew.py
+mkdir -m 700 /root/netangels-ssl-renew
+cd /root/netangels-ssl-renew
+apt install -y python3-httpx
+wget https://raw.githubusercontent.com/petrikoz/gist/master/netangels-ssl-renew/ssl-renew.py
+chmod 700 ssl-renew.py
+wget https://raw.githubusercontent.com/petrikoz/gist/master/netangels-ssl-renew/config.ini
 # добавляем в конфиг нужные значения
 vi config.ini
 # первый запуск вручную
-/usr/bin/env /root/ssl-renew/netangels-ssl-renew.py > /root/ssl-renew/log 2>&1
+/usr/bin/env /root/netangels-ssl-renew/ssl-renew.py > /root/netangels-ssl-renew/ssl-renew.log 2>&1
 # если всё нормально, то добавим запуск по расписанию
-(crontab -l ; echo "43 2 * * *    /usr/bin/env /root/ssl-renew/netangels-ssl-renew.py > /root/ssl-renew/log 2>&1") | sort - | uniq - | crontab -
+(crontab -l ; echo "43 2 * * *    /usr/bin/env /root/netangels-ssl-renew/ssl-renew.py > /root/netangels-ssl-renew/ssl-renew.log 2>&1") | sort - | uniq - | crontab -
 
 # ********************************************************************************************************************************
 # USER
